@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Siri da Ilha – Gerador de Posts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 30px;
+    }
+    .box {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+    }
+    h1 {
+      color: #0d3b66;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+    }
+    button {
+      background: #0d3b66;
+      color: #fff;
+      border: none;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>📸 Siri da Ilha – Gerador de Conteúdo</h1>
+
+  <label>Motivo da postagem</label>
+  <select id="motivo">
+    <option>Atrair novos clientes</option>
+    <option>Divulgar pratos</option>
+    <option>Trazer mais clientes</option>
+  </select>
+
+  <label>Tipo de conteúdo</label>
+  <select id="tipo">
+    <option>Legenda para foto</option>
+    <option>Texto para Reels</option>
+    <option>Post do dia / Prato do dia</option>
+    <option>Promoção ou data especial</option>
+    <option>Avaliação de clientes</option>
+  </select>
+
+  <label>Tom de voz</label>
+  <select id="tom">
+    <option>🔥 Descontraído</option>
+    <option>🍷 Sofisticado</option>
+    <option>👨‍👩‍👧 Familiar</option>
+    <option>💬 Direto e simples</option>
+  </select>
+
+  <button onclick="gerarPrompt()">Gerar prompt</button>
+</div>
+
+<script>
+function gerarPrompt() {
+  const motivo = document.getElementById("motivo").value;
+  const tipo = document.getElementById("tipo").value;
+  const tom = document.getElementById("tom").value;
+
+  const prompt = `
+Você é um assistente de marketing do restaurante Siri da Ilha,
+especializado em frutos do mar, com vista para a Baía de Guanabara.
+
+Motivo da postagem: ${motivo}
+Tipo de conteúdo: ${tipo}
+Tom de voz: ${tom}
+
+Gere:
+- Legenda curta
+- Legenda média
+- Legenda com CTA
+- Hashtags gerais
+- Hashtags locais
+`;
+
+  navigator.clipboard.writeText(prompt);
+  alert("✅ Prompt copiado! Agora cole no Google AI Studio.");
+  window.open("https://aistudio.google.com", "_blank");
+}
+</script>
+
+</body>
+</html>
